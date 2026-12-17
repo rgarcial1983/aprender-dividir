@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Aprende a dividir paso a paso: repartir con dibujos, dividir por una cifra y por dos cifras. Sin prisa y sin reloj." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E➗%3C/text%3E%3C/svg%3E" />
+<title>Aprender a dividir</title>
+<style>
+  :root{
+    color-scheme:light dark;
+    --bg:#edf3f7; --surface:#ffffff; --surface-2:#f4f8fa;
+    --text:#1e3442; --dim:#55707f; --border:#cfdde6;
+    --accent:#0e7c7b; --on-accent:#ffffff; --radius:20px;
+    --step-reparto:#0e7c7b;    --step-reparto-soft:#e0f2f1;
+    --step-multiplico:#8e4585; --step-multiplico-soft:#f6e8f4;
+    --step-resto:#b7791f;      --step-resto-soft:#fdf0d5;
+    --step-bajo:#2b6cb0;       --step-bajo-soft:#e3eef9;
+    --good:#1d7a3a; --good-soft:#e2f4e4;
+    --shadow:0 1px 3px rgba(30,52,66,.10);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#12202b; --surface:#1c3040; --surface-2:#162836;
+      --text:#eef6fa; --dim:#a8c2cf; --border:#33505f;
+      --accent:#2dd4bf; --on-accent:#042f2e;
+      --step-reparto:#2dd4bf;    --step-reparto-soft:#123a38;
+      --step-multiplico:#e2a3da; --step-multiplico-soft:#3a2438;
+      --step-resto:#f2c14e;      --step-resto-soft:#3d3013;
+      --step-bajo:#7db8e8;       --step-bajo-soft:#1b324a;
+      --good:#6fce8b; --good-soft:#173a24;
+      --shadow:0 1px 3px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html.big-text{font-size:118.75%}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:ui-rounded,"SF Pro Rounded","Baloo 2","Comic Sans MS",system-ui,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-tap-highlight-color:transparent;
+  }
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:2.75rem}
+  button:disabled{cursor:default}
+  button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  h1,h2,h3,p,ol,ul{margin:0}
+  ol,ul{padding:0;list-style:none}
+
+  .wrap{max-width:48rem;margin:0 auto;padding:0 1rem 2.5rem}
+  .wrap.narrow{max-width:42rem}
+  header.bar{max-width:48rem;margin:0 auto;padding:.75rem 1rem 0;display:flex;justify-content:space-between;gap:.5rem}
+  .pill{background:var(--surface);border-radius:999px;padding:.5rem 1rem;font-weight:700;box-shadow:var(--shadow)}
+  .card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem}
+  .center{text-align:center}
+  .dim{color:var(--dim)}
+  .back{padding:.5rem .75rem;font-weight:600;border-radius:999px;margin-top:.5rem}
+  .btn{display:inline-block;border-radius:999px;padding:.75rem 1.5rem;font-size:1.125rem;font-weight:700}
+  .btn-primary{background:var(--accent);color:var(--on-accent)}
+  .btn-primary:disabled{opacity:.4}
+  .btn-ghost{background:var(--surface);border:1px solid var(--border)}
+  .btn-ghost:disabled{opacity:.4}
+  .btn-small{padding:.5rem 1rem;font-size:1rem;font-weight:600}
+  .row{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;align-items:center}
+  .stack{display:flex;flex-direction:column;align-items:center;gap:.75rem}
+  .example-pill{display:inline-block;background:var(--surface-2);border-radius:999px;padding:.5rem 1rem;font-size:1.125rem;font-weight:700}
+
+  .segments{display:flex;gap:.375rem;margin-top:.5rem}
+  .segments span{height:.75rem;flex:1;border-radius:999px;background:var(--border)}
+  .segments span.on{background:var(--accent)}
+
+  /* Inicio */
+  .home-title{margin-top:1rem;text-align:center;font-size:1.9rem;line-height:1.2}
+  @media(min-width:640px){.home-title{font-size:2.25rem}}
+  .home-sub{margin:.5rem auto 0;max-width:36rem;text-align:center;font-size:1.125rem;color:var(--dim);line-height:1.5}
+  .worlds{margin-top:1.5rem;display:flex;flex-direction:column;gap:1rem}
+  .world-card{display:block;width:100%;text-align:left;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem;border-top:8px solid var(--wc)}
+  .world-inner{display:flex;align-items:center;gap:1rem}
+  .world-pic{flex:0 0 auto;width:6rem;height:5rem;display:flex;align-items:center;justify-content:center;border-radius:1rem;background:var(--ws);font-size:1.5rem;text-align:center;padding:.25rem}
+  .world-name{display:block;font-size:1.5rem;font-weight:700;line-height:1.25}
+  .world-phrase{display:block;margin-top:.25rem;color:var(--dim);line-height:1.45}
+  .world-meta{display:block;margin-top:.5rem;font-weight:600}
+  @media(max-width:480px){.world-pic{width:4.6rem;height:4.6rem;font-size:1.15rem}.world-name{font-size:1.3rem}}
+
+  /* Menú de mundo */
+  .world-hero{margin-top:.5rem;text-align:center;padding:1.5rem}
+  @media(min-width:640px){.world-hero{padding:2rem}}
+  .hero-pic{margin:0 auto;width:10rem;height:7rem;display:flex;align-items:center;justify-content:center;border-radius:var(--radius);background:var(--ws);font-size:2.25rem;padding:.25rem}
+  .world-hero h2{margin-top:1rem;font-size:1.9rem}
+  .world-hero .phrase{margin:.5rem auto 0;max-width:28rem;font-size:1.125rem;color:var(--dim);line-height:1.5}
+  .btn-learn{width:100%;max-width:24rem;border:2px solid var(--wc);color:var(--wc);border-radius:999px;padding:1rem 1.5rem;font-size:1.25rem;font-weight:700;background:var(--surface)}
+  .btn-play{width:100%;max-width:24rem;border-radius:999px;padding:1rem 1.5rem;font-size:1.25rem;font-weight:700;background:var(--accent);color:var(--on-accent)}
+
+  /* Aprender */
+  .learn-head{margin-top:.25rem;text-align:center;font-weight:600;color:var(--dim)}
+  .learn-card{margin-top:1rem;padding:1.25rem}
+  @media(min-width:640px){.learn-card{padding:1.75rem}}
+  .learn-pic{text-align:center;font-size:3rem;line-height:1.2}
+  .learn-card h2{margin-top:.75rem;text-align:center;font-size:1.6rem}
+  @media(min-width:640px){.learn-card h2{font-size:1.9rem}}
+  .learn-text{margin:.75rem auto 0;max-width:36rem;text-align:center;font-size:1.125rem;line-height:1.6}
+  .learn-example{text-align:center;margin-top:1rem}
+  .learn-nav{margin-top:1rem;display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+
+  /* Rutina de 4 pasos */
+  .routine{display:grid;grid-template-columns:repeat(4,1fr);gap:.375rem}
+  @media(min-width:640px){.routine{gap:.5rem}}
+  .routine li{border-radius:1rem;padding:.5rem .25rem;text-align:center}
+  .routine .icon{display:block;font-size:1.125rem;line-height:1}
+  .routine .paso{display:block;margin-top:.25rem;font-size:.7rem;font-weight:600;line-height:1}
+  .routine .label{display:block;margin-top:.15rem;font-size:.8rem;font-weight:700;line-height:1.2}
+  @media(min-width:640px){.routine .label{font-size:1rem}}
+  .r-reparto{background:var(--step-reparto-soft);color:var(--step-reparto)}
+  .r-multiplico{background:var(--step-multiplico-soft);color:var(--step-multiplico)}
+  .r-resto{background:var(--step-resto-soft);color:var(--step-resto)}
+  .r-bajo{background:var(--step-bajo-soft);color:var(--step-bajo)}
+  .routine li.active{outline:3px solid currentColor;outline-offset:-3px}
+  .routine li.waiting{opacity:.55}
+
+  /* Pizarra de la división */
+  .board-box{margin-top:1rem;background:var(--surface-2);border-radius:var(--radius);padding:1rem .5rem}
+  .board{display:flex;align-items:flex-start;justify-content:center;gap:.25rem}
+  .brow{display:flex}
+  .cell{display:flex;align-items:center;justify-content:center;width:2rem;height:2.75rem;font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums}
+  @media(min-width:640px){.cell{width:2.25rem;height:3rem;font-size:2.25rem}}
+  .cell.hl-first{background:var(--step-reparto-soft);border-radius:.5rem}
+  .cell.hl-next{background:var(--step-bajo-soft);color:var(--step-bajo);border-radius:.5rem;box-shadow:inset 0 0 0 3px var(--step-bajo)}
+  .divisor-box{margin-left:.25rem}
+  .divisor{display:flex;align-items:center;justify-content:center;height:2.75rem;padding:0 .75rem;font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums;border-left:4px solid var(--text);border-bottom:4px solid var(--text)}
+  @media(min-width:640px){.divisor{height:3rem;font-size:2.25rem}}
+  .quotient{display:flex;justify-content:center;padding-top:.25rem}
+
+  /* Tabla del divisor */
+  .table-box{margin-top:1rem;background:var(--surface-2);border-radius:var(--radius);padding:.75rem}
+  .table-box h3{text-align:center;font-size:1rem;margin-bottom:.5rem}
+  .table-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.375rem}
+  .table-grid div{background:var(--surface);border-radius:.75rem;padding:.375rem .25rem;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+  .table-grid div.hl{background:var(--step-multiplico-soft);color:var(--step-multiplico);outline:2px solid var(--step-multiplico)}
+
+  /* Jugar */
+  .play-head{margin-top:.5rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+  .play-head .back{margin-top:0}
+  .play-count{font-weight:600;color:var(--dim)}
+  .stars-pill{background:var(--surface);border-radius:999px;padding:.25rem .75rem;font-weight:700;box-shadow:var(--shadow)}
+  .play-grid{margin-top:1rem;display:grid;gap:1rem}
+  @media(min-width:820px){.play-grid{grid-template-columns:1fr 250px;align-items:start}.play-grid .table-box{margin-top:0}}
+  .prompt{margin-top:1rem;text-align:center;font-size:1.3rem;font-weight:700;line-height:1.35}
+  @media(min-width:640px){.prompt{font-size:1.5rem}}
+  .feedback{margin-top:.75rem;border-radius:1rem;padding:.75rem 1rem;text-align:center;font-size:1.125rem;font-weight:600;line-height:1.5}
+  .feedback.ok{background:var(--good-soft);color:var(--good)}
+  .feedback.try{background:var(--step-resto-soft);color:var(--step-resto)}
+  .hint{margin-top:.75rem;border-radius:1rem;padding:.75rem 1rem;text-align:center;font-size:1.125rem;background:var(--step-resto-soft);line-height:1.5}
+  .tools{margin-top:1rem}
+  .action-zone{margin-top:1rem;text-align:center}
+  .remember h3{font-size:1.05rem}
+  .remember ol{margin-top:.5rem}
+  .remember li{font-weight:600;padding:.15rem 0}
+  .remember p{margin-top:.5rem;color:var(--dim);line-height:1.5}
+
+  /* Teclado numérico */
+  .pad{margin:0 auto;max-width:20rem;display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
+  .pad button{height:3.5rem;border-radius:1rem;background:var(--surface);box-shadow:var(--shadow);font-size:1.5rem;font-weight:700;line-height:1.1}
+  .pad button small{display:block;font-size:.6rem;font-weight:600}
+  .pad button.tried{opacity:.3}
+  .pad .pad-delete{grid-column:span 5;height:3rem;background:var(--surface-2);font-size:1.125rem;box-shadow:none}
+  .entry-box{margin:0 auto .75rem;width:fit-content;min-width:7rem;border:2px solid var(--accent);border-radius:1rem;padding:.5rem 1rem;text-align:center;font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums;background:var(--surface)}
+  .boxes{margin:0 auto .75rem;max-width:24rem;display:flex;gap:.5rem;align-items:stretch}
+  .box{flex:1;border-radius:1rem;padding:.5rem .75rem;text-align:center}
+  .box .box-label{display:block;font-size:.9rem;font-weight:600;color:var(--dim)}
+  .box .box-value{display:block;min-height:2.25rem;font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums}
+  .box-scratch{border:2px dashed var(--border);background:var(--surface-2)}
+  .box-scratch.active{border-color:var(--step-multiplico)}
+  .box-entry{border:2px solid var(--border);background:var(--surface)}
+  .box-entry.active{border-color:var(--accent)}
+  .options{display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap}
+  .option{min-width:4rem;height:4rem;padding:0 .75rem;border-radius:1rem;font-size:1.9rem;font-weight:700;box-shadow:var(--shadow);line-height:1.1}
+  .option small{display:block;font-size:.6rem;font-weight:600}
+  .option.tried{opacity:.3}
+  .option-bajo{background:var(--step-bajo-soft);color:var(--step-bajo)}
+  .option-plain{background:var(--surface-2)}
+
+  /* Repartir */
+  .pool{margin:1rem auto 0;max-width:28rem;background:var(--surface-2);border-radius:var(--radius);padding:.75rem;text-align:center}
+  .pool .items{font-size:1.5rem;line-height:1.4;overflow-wrap:anywhere}
+  .pool .pool-label{margin-top:.25rem;font-weight:600;color:var(--dim)}
+  .plates{margin-top:1rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}
+  .plate{flex:1 1 6rem;max-width:9rem;min-height:7rem;border-radius:var(--radius);padding:.75rem;background:var(--step-reparto-soft);box-shadow:var(--shadow);text-align:center}
+  .plate .items{display:block;font-size:1.5rem;line-height:1.4;overflow-wrap:anywhere}
+  .plate .plate-label{display:block;margin-top:.25rem;font-weight:700;color:var(--step-reparto)}
+  .plates-static .plate{box-shadow:none;background:var(--surface-2)}
+  .plates-static .plate-label{color:var(--dim);font-size:.9rem;font-weight:600}
+
+  /* Resumen y ajustes */
+  .summary{margin-top:1.5rem;text-align:center;padding:1.5rem}
+  @media(min-width:640px){.summary{padding:2rem}}
+  .summary .trophy{font-size:3.75rem;line-height:1.2}
+  .summary h2{margin-top:.75rem;font-size:1.9rem}
+  .summary .stars-line{margin-top:1rem;font-size:1.9rem;letter-spacing:.1em;overflow-wrap:anywhere}
+  .summary .stars-count{margin-top:.5rem;font-size:1.25rem;font-weight:700}
+  .summary .message{margin-top:.5rem;font-size:1.125rem}
+  .summary .hardest{margin:.75rem auto 0;max-width:28rem;font-size:1.125rem;color:var(--dim);line-height:1.55}
+  .summary .stack{margin-top:1.5rem}
+  .summary .stack button{width:100%;max-width:24rem}
+  .settings-title{margin-top:.5rem;font-size:1.9rem}
+  .setting{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+  .setting .s-label{font-size:1.125rem;font-weight:700}
+  .setting .s-help{color:var(--dim);line-height:1.45}
+  .switch{flex:0 0 auto;width:5rem;height:3rem;border-radius:999px;font-weight:700;background:var(--border);color:var(--dim)}
+  .switch.on{background:var(--accent);color:var(--on-accent)}
+  .family{margin-top:1rem}
+  .family h3{font-size:1.125rem}
+
+  @keyframes gentle-pop{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+  .motion-on .pop{animation:gentle-pop .35s ease-out}
+  @media (prefers-reduced-motion:reduce){.motion-on .pop{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+
+/* ---------- Datos guardados en el navegador ---------- */
+var STORAGE_KEY = "aprender-dividir-v1";
+function defaultState(){
+  return {
+    settings:{sound:false,motion:false,bigText:false},
+    progress:{
+      repartir:{stars:0,rounds:0,best:0,learned:false},
+      una:{stars:0,rounds:0,best:0,learned:false},
+      dos:{stars:0,rounds:0,best:0,learned:false}
+    }
+  };
+}
+function loadState(){
+  try{
+    var raw = window.localStorage.getItem(STORAGE_KEY);
+    if(!raw) return defaultState();
+    var parsed = JSON.parse(raw), base = defaultState();
+    ["sound","motion","bigText"].forEach(function(k){
+      if(parsed.settings && typeof parsed.settings[k] === "boolean") base.settings[k] = parsed.settings[k];
+    });
+    ["repartir","una","dos"].forEach(function(w){
+      var p = parsed.progress && parsed.progress[w];
+      if(p){
+        base.progress[w].stars = Number(p.stars)||0;
+        base.progress[w].rounds = Number(p.rounds)||0;
+        base.progress[w].best = Number(p.best)||0;
+        base.progress[w].learned = !!p.learned;
+      }
+    });
+    return base;
+  }catch(e){ return defaultState(); }
+}
+var store = loadState();
+function save(){
+  try{ window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); }catch(e){}
+}
+
+/* ---------- Constantes ---------- */
+var STEPS = [
+  {key:"reparto",label:"Reparto",icon:"🍪"},
+  {key:"multiplico",label:"Multiplico",icon:"✖️"},
+  {key:"resto",label:"Resto",icon:"➖"},
+  {key:"bajo",label:"Bajo",icon:"⬇️"}
+];
+var WORLDS = {
+  repartir:{name:"Repartir con dibujos",pictogram:"🍪🍪🍪",
+    phrase:"Primero repartimos cosas en platos iguales. Así se entiende qué es dividir.",
+    example:"12 galletas entre 3 platos",
+    color:"var(--step-reparto)",soft:"var(--step-reparto-soft)"},
+  una:{name:"Dividir por una cifra",pictogram:"8️⃣4️⃣ ÷ 4️⃣",
+    phrase:"La rutina de 4 pasos, despacio: reparto, multiplico, resto y bajo.",
+    example:"84 ÷ 4 = 21",
+    color:"var(--step-multiplico)",soft:"var(--step-multiplico-soft)"},
+  dos:{name:"Dividir por dos cifras",pictogram:"1️⃣5️⃣6️⃣ ÷ 1️⃣2️⃣",
+    phrase:"La misma rutina, con la tabla del divisor al lado y un hueco para probar.",
+    example:"156 ÷ 12 = 13",
+    color:"var(--step-bajo)",soft:"var(--step-bajo-soft)"}
+};
+var LEARN_CARDS = {
+  repartir:[
+    {pictogram:"🍪🍪🍪",title:"Dividir es repartir",
+     text:"Dividir significa repartir una cantidad en grupos iguales. Si repartimos 12 galletas entre 3 platos, en cada plato tienen que quedar las mismas galletas.",
+     example:"12 galletas · 3 platos",plates:{item:"🍪",counts:[4,4,4]}},
+    {pictogram:"🍎🍎",title:"Repartimos de uno en uno",
+     text:"Damos 1 a cada plato, luego otra vez 1 a cada plato… hasta que no quedan. Al final contamos cuántas hay en un plato: ese número es el resultado.",
+     example:"10 manzanas entre 2 cestas: 5 en cada cesta",plates:{item:"🍎",counts:[5,5]}},
+    {pictogram:"✏️✏️✏️",title:"A veces sobra alguna",
+     text:"Si repartimos 13 lápices entre 3 cajas, en cada caja quedan 4 lápices y sobra 1. Lo que sobra se llama resto, y siempre es más pequeño que el número de cajas.",
+     example:"13 ÷ 3 = 4 y sobra 1",plates:{item:"✏️",counts:[4,4,4],leftover:1}},
+    {pictogram:"🔢",title:"Las partes de la división",
+     text:"En 13 ÷ 3 = 4, el 13 es lo que repartimos, el 3 es entre cuántos repartimos y el 4 es lo que toca a cada uno. Si sobra algo, es el resto.",
+     example:"13 ÷ 3 = 4 · resto 1"}
+  ],
+  una:[
+    {pictogram:"🪜",title:"Siempre los mismos 4 pasos",
+     text:"Cada cifra del resultado se consigue con la misma rutina, siempre en el mismo orden: 1 Reparto, 2 Multiplico, 3 Resto y 4 Bajo la siguiente cifra. Y vuelta a empezar.",
+     example:"Reparto → Multiplico → Resto → Bajo"},
+    {pictogram:"8️⃣4️⃣",title:"Ejemplo despacio: 84 ÷ 4",
+     text:"Pulsa «Siguiente paso» y mira cómo se hace, un paso cada vez. Sin prisa.",
+     problem:{dividend:84,divisor:4}},
+    {pictogram:"7️⃣5️⃣",title:"Cuando sobra: 75 ÷ 6",
+     text:"A veces la división no es exacta y queda un resto al final. No pasa nada: lo escribimos y ya está.",
+     problem:{dividend:75,divisor:6}},
+    {pictogram:"💡",title:"Tu ayuda: la tabla",
+     text:"En el paso Reparto, mira la tabla de multiplicar del divisor: busca un resultado que se acerque sin pasarse. La tabla estará siempre a la vista mientras juegas.",
+     example:"Para repartir entre 6, la tabla del 6 te ayuda"}
+  ],
+  dos:[
+    {pictogram:"🪜",title:"La misma rutina de 4 pasos",
+     text:"Dividir por dos cifras se hace igual que por una: 1 Reparto, 2 Multiplico, 3 Resto y 4 Bajo. Solo cambia que el divisor tiene dos cifras.",
+     example:"Reparto → Multiplico → Resto → Bajo"},
+    {pictogram:"1️⃣5️⃣6️⃣",title:"Ejemplo despacio: 156 ÷ 12",
+     text:"Pulsa «Siguiente paso» y sigue la rutina. Fíjate en la tabla del 12: ella te dice cuántas veces cabe.",
+     problem:{dividend:156,divisor:12}},
+    {pictogram:"✏️",title:"El hueco para probar",
+     text:"Antes de escribir la multiplicación, puedes probarla en el hueco de prueba. Si no te convence, la borras y pruebas otra. Probar no cuenta como fallo.",
+     example:"12 × 3 = 36 · lo pruebo primero"},
+    {pictogram:"🌱",title:"Empezamos por los fáciles",
+     text:"Primero practicaremos con divisores amables como 10, 11, 12 y 20. Cuando esos salgan bien, vendrán otros un poco mayores.",
+     example:"10 · 11 · 12 · 20"}
+  ]
+};
+var SHARE_KINDS = [
+  {item:"🍪",itemName:"galletas",container:"plato",containerPlural:"platos"},
+  {item:"🍎",itemName:"manzanas",container:"cesta",containerPlural:"cestas"},
+  {item:"✏️",itemName:"lápices",container:"caja",containerPlural:"cajas"},
+  {item:"🔵",itemName:"canicas",container:"bolsa",containerPlural:"bolsas"},
+  {item:"🍓",itemName:"fresas",container:"cuenco",containerPlural:"cuencos"},
+  {item:"⭐",itemName:"pegatinas",container:"sobre",containerPlural:"sobres"},
+  {item:"🍊",itemName:"naranjas",container:"cesta",containerPlural:"cestas"},
+  {item:"🧁",itemName:"magdalenas",container:"plato",containerPlural:"platos"}
+];
+
+/* ---------- Ayudas ---------- */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function rand(min,max){return min+Math.floor(Math.random()*(max-min+1));}
+function shuffle(items){
+  var copy=items.slice();
+  for(var i=copy.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=copy[i];copy[i]=copy[j];copy[j]=t;}
+  return copy;
+}
+function repeat(s,n){var out="";for(var i=0;i<n;i++)out+=s;return out;}
+function speak(text){
+  try{
+    var synth=window.speechSynthesis; if(!synth)return;
+    synth.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang="es-ES"; u.rate=0.88;
+    var voice=synth.getVoices().filter(function(v){return v.lang.toLowerCase().indexOf("es")===0;})[0];
+    if(voice)u.voice=voice;
+    synth.speak(u);
+  }catch(e){}
+}
+function beep(){
+  try{
+    var Ctx=window.AudioContext||window.webkitAudioContext; if(!Ctx)return;
+    var ctx=new Ctx();
+    [523.25,783.99].forEach(function(freq,i){
+      var osc=ctx.createOscillator(),gain=ctx.createGain();
+      osc.frequency.value=freq;
+      gain.gain.setValueAtTime(0.12,ctx.currentTime+i*0.14);
+      gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+i*0.14+0.35);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(ctx.currentTime+i*0.14); osc.stop(ctx.currentTime+i*0.14+0.4);
+    });
+  }catch(e){}
+}
+
+/* ---------- Motor de la división ---------- */
+function computeIterations(problem){
+  var digits=String(problem.dividend).split("").map(Number);
+  var take=String(problem.divisor).length;
+  if(Number(digits.slice(0,take).join(""))<problem.divisor)take+=1;
+  var partial=Number(digits.slice(0,take).join("")),endIdx=take-1,result=[];
+  for(;;){
+    var q=Math.floor(partial/problem.divisor),product=q*problem.divisor,remainder=partial-product;
+    var nextDigit=endIdx+1<digits.length?digits[endIdx+1]:null;
+    result.push({partial:partial,q:q,product:product,remainder:remainder,nextDigit:nextDigit,endIdx:endIdx});
+    if(nextDigit===null)break;
+    partial=remainder*10+nextDigit; endIdx+=1;
+  }
+  return result;
+}
+function quotientOf(p){return Math.floor(p.dividend/p.divisor);}
+function generateUna(){
+  var problems=[],seen={};
+  while(problems.length<8){
+    var withRemainder=problems.length>=4,divisor=rand(2,9);
+    var quotient=rand(1,9)*10+rand(1,9);
+    var remainder=withRemainder?rand(1,divisor-1):0;
+    var dividend=divisor*quotient+remainder,key=dividend+"/"+divisor;
+    if(seen[key])continue; seen[key]=true;
+    problems.push({dividend:dividend,divisor:divisor});
+  }
+  return problems;
+}
+function generateDos(){
+  var divisors=[10,11,12,20,11,12,15,21],problems=[],seen={};
+  divisors.forEach(function(divisor,index){
+    var problem=null;
+    while(!problem){
+      var quotient=rand(1,4)*10+rand(1,9);
+      var remainder=index>=5?rand(1,divisor-1):0;
+      var dividend=divisor*quotient+remainder,key=dividend+"/"+divisor;
+      if(seen[key])continue; seen[key]=true;
+      problem={dividend:dividend,divisor:divisor};
+    }
+    problems.push(problem);
+  });
+  return problems;
+}
+function generateShares(){
+  var kinds=shuffle(SHARE_KINDS),seen={};
+  return kinds.map(function(kind,index){
+    var scenario=null;
+    while(!scenario){
+      var groups=rand(2,5),per=index<3?rand(2,4):rand(3,6),total=groups*per,key=total+"/"+groups;
+      if(seen[key]||total>24)continue; seen[key]=true;
+      scenario={item:kind.item,itemName:kind.itemName,container:kind.container,
+        containerPlural:kind.containerPlural,total:total,groups:groups,per:per};
+    }
+    return scenario;
+  });
+}
+function stepExplanation(problem,iter,step){
+  var d=problem.divisor;
+  if(step==="reparto")return "Reparto: ¿cuántas veces cabe el "+d+" en el "+iter.partial+"? Cabe "+iter.q+" veces, porque "+d+" × "+iter.q+" = "+iter.product+". Escribo el "+iter.q+" arriba.";
+  if(step==="multiplico")return "Multiplico: "+d+" × "+iter.q+" = "+iter.product+". Escribo el "+iter.product+" debajo del "+iter.partial+".";
+  if(step==="resto")return "Resto: "+iter.partial+" − "+iter.product+" = "+iter.remainder+".";
+  if(iter.nextDigit===null){
+    return iter.remainder===0
+      ? "Ya no quedan cifras por bajar. La división es exacta: "+problem.dividend+" ÷ "+d+" = "+quotientOf(problem)+"."
+      : "Ya no quedan cifras por bajar. "+problem.dividend+" ÷ "+d+" = "+quotientOf(problem)+" y sobran "+iter.remainder+".";
+  }
+  return "Bajo la siguiente cifra: el "+iter.nextDigit+". Ahora tengo el "+(iter.remainder*10+iter.nextDigit)+" y repito la rutina.";
+}
+/* ---------- Piezas compartidas ---------- */
+function listenBtn(text,label){
+  return '<button type="button" class="btn btn-ghost btn-small" data-action="listen" data-text="'+esc(text)+'" aria-label="'+esc(label||"Escuchar")+'">🔊 Escuchar</button>';
+}
+function routineStrip(current){
+  var currentIdx=current?STEPS.map(function(s){return s.key;}).indexOf(current):-1;
+  var html='<ol class="routine" aria-label="Los 4 pasos de la división">';
+  STEPS.forEach(function(step,i){
+    var active=current===step.key,done=current!==null&&currentIdx>i;
+    var cls="r-"+step.key+(active?" active":"")+(current!==null&&!active&&!done?" waiting":"");
+    html+='<li class="'+cls+'"'+(active?' aria-current="step"':"")+'>'
+      +'<span class="icon" aria-hidden="true">'+(done?"✅":step.icon)+'</span>'
+      +'<span class="paso">Paso '+(i+1)+'</span>'
+      +'<span class="label">'+step.label+'</span></li>';
+  });
+  return html+"</ol>";
+}
+function progressSegments(total,done){
+  var html='<div class="segments" role="img" aria-label="'+done+" de "+total+' hechas">';
+  for(var i=0;i<total;i++)html+='<span'+(i<done?' class="on"':"")+'></span>';
+  return html+"</div>";
+}
+function divisionBoard(problem,view){
+  var digits=String(problem.dividend).split(""),iterations=computeIterations(problem),first=iterations[0];
+  function workRow(value,endIdx,color,brought,sign){
+    var text=String(value),start=endIdx-text.length+1,html='<div class="brow" aria-hidden="true">';
+    digits.forEach(function(_,col){
+      var content="";
+      if(col>=start&&col<=endIdx)content=text[col-start]||"";
+      var isBrought=brought!==null&&col===endIdx+1;
+      if(isBrought)content=String(brought);
+      if(col===start-1&&sign)content=sign;
+      html+='<span class="cell" style="color:'+(isBrought?"var(--step-bajo)":color)+'">'+esc(content)+'</span>';
+    });
+    return html+"</div>";
+  }
+  var html='<div class="board" role="img" aria-label="División '+problem.dividend+" entre "+problem.divisor+'"><div><div class="brow">';
+  digits.forEach(function(digit,col){
+    var inFirst=view.activeIter===0&&first&&col<=first.endIdx;
+    var isNext=view.highlightNext&&view.activeIter!==null&&iterations[view.activeIter]&&col===iterations[view.activeIter].endIdx+1;
+    html+='<span class="cell'+(isNext?" hl-next":inFirst?" hl-first":"")+'">'+digit+'</span>';
+  });
+  html+="</div>";
+  iterations.forEach(function(iter,i){
+    if(view.productShown[i])html+=workRow(iter.product,iter.endIdx,"var(--step-multiplico)",null,"−");
+    if(view.remainderShown[i])html+=workRow(iter.remainder,iter.endIdx,"var(--step-resto)",view.broughtShown[i]?iter.nextDigit:null,"");
+  });
+  html+='</div><div class="divisor-box"><div class="divisor">'+problem.divisor+'</div><div class="quotient" aria-hidden="true">';
+  iterations.forEach(function(iter,i){
+    var shown=view.qShown[i],current=view.currentQSlot===i;
+    html+='<span class="cell" style="color:'+(shown?"var(--step-reparto)":current?"var(--dim)":"transparent")+'">'+(shown?iter.q:current?"?":"·")+'</span>';
+  });
+  return html+"</div></div></div>";
+}
+function multiplicationTable(divisor,highlight){
+  var html='<section class="table-box" aria-label="Tabla de multiplicar del '+divisor+'"><h3>Tabla del '+divisor+'</h3><div class="table-grid">';
+  for(var n=1;n<=9;n++){
+    html+='<div'+(highlight===n?' class="hl"':"")+">"+divisor+"×"+n+"="+(divisor*n)+"</div>";
+  }
+  return html+"</div></section>";
+}
+function numberPad(label,triedDigits,withDelete){
+  var digits=[1,2,3,4,5,6,7,8,9,0];
+  var html='<div class="pad" role="group" aria-label="'+esc(label)+'">';
+  digits.forEach(function(d){
+    var tried=triedDigits&&triedDigits.indexOf(d)>=0;
+    html+='<button type="button" data-action="pad" data-digit="'+d+'" aria-label="Número '+d+'"'+(tried?" disabled":"")+(tried?' class="tried"':"")+">"+d+(tried?"<small>prueba otro</small>":"")+"</button>";
+  });
+  if(withDelete)html+='<button type="button" class="pad-delete" data-action="pad-delete" aria-label="Borrar la última cifra">⌫ Borrar</button>';
+  return html+"</div>";
+}
+function platesStatic(plates){
+  var html='<div class="plates plates-static">';
+  plates.counts.forEach(function(count,i){
+    html+='<div class="plate" aria-label="Plato '+(i+1)+" con "+count+'"><span class="items" aria-hidden="true">'+(count?repeat(plates.item,count):"·")+'</span><span class="plate-label">Plato '+(i+1)+": "+count+"</span></div>";
+  });
+  html+="</div>";
+  if(plates.leftover)html+='<p class="center" style="margin-top:.75rem;font-size:1.125rem">Sobra '+plates.leftover+" "+plates.item+' <span class="dim">(el resto)</span></p>';
+  return html;
+}
+
+/* ---------- Estado de pantalla ---------- */
+var screen={kind:"home"};
+var learn={world:null,index:0,revealed:0};
+var confirmReset=false;
+var summaryData=null;
+var D=null; /* práctica de división escrita */
+var H=null; /* práctica de repartir */
+
+function go(next){
+  screen=next; confirmReset=false;
+  window.scrollTo(0,0);
+  render();
+}
+function totalStars(){
+  return store.progress.repartir.stars+store.progress.una.stars+store.progress.dos.stars;
+}
+function recordRound(world,stars){
+  var p=store.progress[world];
+  p.stars+=stars; p.rounds+=1; if(stars>p.best)p.best=stars;
+  save();
+}
+function finishRound(world,stars,retries){
+  recordRound(world,stars);
+  summaryData={world:world,stars:stars,retries:retries};
+  go({kind:"summary"});
+}
+function startPlay(world,fromLearn){
+  if(fromLearn){store.progress[world].learned=true;save();}
+  if(world==="repartir"){
+    var scenarios=generateShares();
+    H={scenarios:scenarios,index:0,plates:scenarios[0]?repeatArr(scenarios[0].groups):[],
+       stage:"sharing",feedback:"",hint:"",tried:[],wrongThis:0,stars:0,retries:0,options:shareOptions(scenarios[0])};
+    D=null;
+  }else{
+    D={world:world,problems:world==="una"?generateUna():generateDos(),
+       problemIndex:0,iterIndex:0,phase:"reparto",stage:"asking",
+       feedback:"",hint:"",entry:"",scratch:"",activeBox:"entry",
+       triedDigits:[],triedOptions:[],bajoOptions:[],wrongThisProblem:0,stars:0,
+       retries:{reparto:0,multiplico:0,resto:0,bajo:0}};
+    H=null;
+  }
+  go({kind:"play",world:world});
+}
+function repeatArr(n){var a=[];for(var i=0;i<n;i++)a.push(0);return a;}
+function shareOptions(s){
+  if(!s)return[];
+  return shuffle([s.per-1,s.per,s.per+1].filter(function(n){return n>0;}));
+}
+
+/* ---------- Pantallas ---------- */
+function headerHtml(){
+  var left=screen.kind==="home"
+    ? '<p class="pill" aria-label="'+totalStars()+' estrellas guardadas en total">⭐ '+totalStars()+"</p>"
+    : '<button type="button" class="pill" data-action="home">🏠 Inicio</button>';
+  return '<header class="bar">'+left+'<button type="button" class="pill" data-action="settings">⚙️ Ajustes</button></header>';
+}
+function homeHtml(){
+  var html='<main class="wrap"><h1 class="home-title">¿Qué quieres practicar hoy?</h1>'
+    +'<p class="home-sub">Aprende a dividir paso a paso. Sin prisa y sin reloj: puedes pensar todo lo que necesites.</p>'
+    +'<div class="worlds">';
+  ["repartir","una","dos"].forEach(function(world){
+    var info=WORLDS[world],saved=store.progress[world];
+    var meta="⭐ "+saved.stars;
+    if(saved.rounds>0)meta+=" · "+saved.rounds+" "+(saved.rounds===1?"ronda":"rondas")+" · mejor ronda "+saved.best+" de 8";
+    if(saved.learned)meta+=" · 📖 Ya has aprendido";
+    html+='<button type="button" class="world-card" style="--wc:'+info.color+";--ws:"+info.soft+'" data-action="world" data-world="'+world+'" aria-label="'+esc(info.name)+". "+saved.stars+' estrellas guardadas">'
+      +'<span class="world-inner"><span class="world-pic" aria-hidden="true">'+info.pictogram+"</span><span>"
+      +'<span class="world-name">'+info.name+"</span>"
+      +'<span class="world-phrase">'+info.phrase+"</span>"
+      +'<span class="world-meta">'+meta+"</span></span></span></button>";
+  });
+  html+='</div><p class="center dim" style="margin-top:1.5rem">En cada mundo primero puedes aprender con ejemplos y después jugar una ronda de 8.</p></main>';
+  return html;
+}
+function worldHtml(world){
+  var info=WORLDS[world],saved=store.progress[world];
+  return '<main class="wrap narrow">'
+    +'<button type="button" class="back" data-action="home">⬅️ Volver</button>'
+    +'<section class="card world-hero" style="--wc:'+info.color+";--ws:"+info.soft+'">'
+    +'<div class="hero-pic" aria-hidden="true">'+info.pictogram+"</div>"
+    +"<h2>"+info.name+"</h2>"
+    +'<p class="phrase">'+info.phrase+"</p>"
+    +'<p style="margin-top:1rem"><span class="example-pill">'+info.example+"</span></p>"
+    +'<p style="margin-top:1rem;font-weight:600">⭐ '+saved.stars+" estrellas guardadas"+(saved.learned?" · 📖 Ya has aprendido":"")+"</p>"
+    +'<div class="stack" style="margin-top:1.5rem">'
+    +'<button type="button" class="btn-learn" data-action="learn" data-world="'+world+'">📖 Aprender</button>'
+    +'<button type="button" class="btn-play" data-action="play" data-world="'+world+'">🎲 Jugar</button>'
+    +'<p class="dim" style="max-width:24rem;line-height:1.5">8 '+(world==="repartir"?"repartos":"divisiones")+", con pista si te atascas. Gana una estrella en cada una que hagas sin fallos.</p>"
+    +"</div></section></main>";
+}
+function learnExampleHtml(problem){
+  var iterations=computeIterations(problem),totalSteps=iterations.length*4;
+  var revealed=learn.revealed;
+  var currentIter=Math.min(Math.floor(revealed/4),iterations.length-1);
+  var currentStep=STEPS[revealed%4].key,iter=iterations[currentIter];
+  var view={
+    qShown:iterations.map(function(_,i){return revealed>i*4;}),
+    productShown:iterations.map(function(_,i){return revealed>i*4+1;}),
+    remainderShown:iterations.map(function(_,i){return revealed>i*4+2;}),
+    broughtShown:iterations.map(function(_,i){return revealed>i*4+3;}),
+    activeIter:revealed<totalSteps?currentIter:null,
+    highlightNext:revealed<totalSteps&&currentStep==="bajo",
+    currentQSlot:revealed<totalSteps&&currentStep==="reparto"?currentIter:null
+  };
+  var explanation=revealed===0
+    ? "Vamos a dividir "+problem.dividend+" entre "+problem.divisor+". Pulsa «Siguiente paso» cuando estés listo."
+    : stepExplanation(problem,iter,STEPS[(revealed-1)%4].key);
+  return '<div style="margin-top:1rem">'+routineStrip(revealed<totalSteps?currentStep:null)
+    +'<div class="board-box">'+divisionBoard(problem,view)+"</div>"
+    +'<p aria-live="polite" style="margin-top:1rem;min-height:3.5rem;font-size:1.125rem;line-height:1.6">'+esc(explanation)+"</p>"
+    +'<div class="row" style="justify-content:flex-start;margin-top:.5rem">'
+    +listenBtn(explanation,"Escuchar este paso")
+    +'<button type="button" class="btn btn-ghost btn-small" data-action="learn-step-prev"'+(revealed===0?" disabled":"")+">⬅️ Paso anterior</button>"
+    +'<button type="button" class="btn btn-primary btn-small" data-action="learn-step-next"'+(revealed>=totalSteps?" disabled":"")+">"
+    +(revealed>=totalSteps?"✅ Ejemplo terminado":"Siguiente paso ➡️")+"</button></div>"
+    +multiplicationTable(problem.divisor,iter&&revealed>currentIter*4?iter.q:null)
+    +"</div>";
+}
+function learnHtml(world){
+  var cards=LEARN_CARDS[world],card=cards[learn.index],last=learn.index===cards.length-1;
+  var html='<main class="wrap">'
+    +'<button type="button" class="back" data-action="world" data-world="'+world+'">⬅️ Volver</button>'
+    +'<p class="learn-head">Aprender · Tarjeta '+(learn.index+1)+" de "+cards.length+"</p>"
+    +progressSegments(cards.length,learn.index+1)
+    +'<article class="card learn-card">'
+    +'<div class="learn-pic" aria-hidden="true">'+card.pictogram+"</div>"
+    +"<h2>"+esc(card.title)+"</h2>"
+    +'<p class="learn-text">'+esc(card.text)+"</p>";
+  if(card.example)html+='<p class="learn-example"><span class="example-pill">'+esc(card.example)+"</span></p>";
+  if(card.plates)html+=platesStatic(card.plates);
+  if(card.problem)html+=learnExampleHtml(card.problem);
+  html+='<div class="row" style="margin-top:1.25rem">'+listenBtn(card.title+". "+card.text,"Escuchar esta tarjeta")+"</div></article>"
+    +'<div class="learn-nav">'
+    +'<button type="button" class="btn btn-ghost" data-action="learn-prev"'+(learn.index===0?" disabled":"")+">⬅️ Anterior</button>"
+    +(last
+      ? '<button type="button" class="btn btn-primary" data-action="learn-play" data-world="'+world+'">🎲 ¡A jugar!</button>'
+      : '<button type="button" class="btn btn-primary" data-action="learn-next">Siguiente ➡️</button>')
+    +"</div></main>";
+  return html;
+}
+/* ---------- Jugar: división escrita ---------- */
+function divisionHtml(){
+  var problem=D.problems[D.problemIndex],iterations=computeIterations(problem),iter=iterations[D.iterIndex];
+  var divisor=problem.divisor,isLast=D.problemIndex===D.problems.length-1;
+  var order=["reparto","multiplico","resto","bajo"],phaseIdx=order.indexOf(D.phase);
+  function reached(i,step){
+    return i<D.iterIndex||(i===D.iterIndex&&(phaseIdx>order.indexOf(step)||D.stage!=="asking"));
+  }
+  var view={
+    qShown:iterations.map(function(_,i){return reached(i,"reparto");}),
+    productShown:iterations.map(function(_,i){return reached(i,"multiplico");}),
+    remainderShown:iterations.map(function(_,i){return reached(i,"resto");}),
+    broughtShown:iterations.map(function(_,i){return reached(i,"bajo");}),
+    activeIter:D.stage==="done"?null:D.iterIndex,
+    highlightNext:D.phase==="bajo"&&D.stage==="asking",
+    currentQSlot:D.phase==="reparto"&&D.stage==="asking"?D.iterIndex:null
+  };
+  var prompt;
+  if(D.stage==="done"){
+    prompt=iter.remainder===0
+      ? problem.dividend+" ÷ "+divisor+" = "+quotientOf(problem)+". División exacta, sin resto."
+      : problem.dividend+" ÷ "+divisor+" = "+quotientOf(problem)+" y sobran "+iter.remainder+".";
+  }else if(D.phase==="reparto")prompt="Reparto: ¿cuántas veces cabe el "+divisor+" en el "+iter.partial+"?";
+  else if(D.phase==="multiplico")prompt="Multiplico: "+divisor+" × "+iter.q+" = ¿?";
+  else if(D.phase==="resto")prompt="Resto: "+iter.partial+" − "+iter.product+" = ¿?";
+  else prompt=iter.nextDigit===null?"Ya no quedan cifras por bajar.":"Bajo: ¿qué cifra bajo ahora?";
+
+  var html='<main class="wrap">'
+    +'<div class="play-head"><button type="button" class="back" data-action="world" data-world="'+D.world+'">⬅️ Volver</button>'
+    +'<p class="play-count">División '+(D.problemIndex+1)+" de "+D.problems.length+"</p>"
+    +'<p class="stars-pill" aria-label="'+D.stars+' estrellas en esta ronda">⭐ '+D.stars+"</p></div>"
+    +progressSegments(D.problems.length,D.problemIndex+(D.stage==="done"?1:0))
+    +'<div style="margin-top:1rem">'+routineStrip(D.stage==="done"?null:D.phase)+"</div>"
+    +'<div class="play-grid"><section class="card">'
+    +'<div class="board-box" style="margin-top:0">'+divisionBoard(problem,view)+"</div>"
+    +'<p class="prompt" aria-live="polite">'+esc(prompt)+"</p>";
+  if(D.feedback)html+='<p class="feedback pop '+(D.stage==="asking"?"try":"ok")+'" aria-live="polite">'+esc(D.feedback)+"</p>";
+  if(D.hint)html+='<p class="hint">💡 '+esc(D.hint)+"</p>";
+  html+='<div class="row tools">'+listenBtn(prompt+" "+D.feedback,"Escuchar la pregunta");
+  if(D.stage==="asking")html+='<button type="button" class="btn btn-ghost btn-small" data-action="hint">💡 Pista</button>';
+  html+="</div>";
+
+  if(D.stage==="asking"&&D.phase==="reparto"){
+    html+='<div class="action-zone">'+numberPad("Elige cuántas veces cabe",D.triedDigits,false)+"</div>";
+  }
+  if(D.stage==="asking"&&(D.phase==="multiplico"||D.phase==="resto")){
+    html+='<div class="action-zone">';
+    if(D.world==="dos"){
+      html+='<div class="boxes">'
+        +'<button type="button" class="box box-scratch'+(D.activeBox==="scratch"?" active":"")+'" data-action="box" data-box="scratch" aria-label="Hueco para probar la multiplicación" aria-pressed="'+(D.activeBox==="scratch")+'">'
+        +'<span class="box-label">✏️ Mi prueba</span><span class="box-value">'+(D.scratch||"·")+"</span></button>"
+        +'<button type="button" class="box box-entry'+(D.activeBox==="entry"?" active":"")+'" data-action="box" data-box="entry" aria-label="Respuesta" aria-pressed="'+(D.activeBox==="entry")+'">'
+        +'<span class="box-label">Mi respuesta</span><span class="box-value">'+(D.entry||"·")+"</span></button></div>";
+    }else{
+      html+='<div class="entry-box" aria-label="Tu respuesta: '+(D.entry||"vacía")+'">'+(D.entry||"·")+"</div>";
+    }
+    html+=numberPad("Escribe tu respuesta",null,true)
+      +'<div style="margin-top:.75rem"><button type="button" class="btn btn-primary" data-action="check"'+(D.entry===""?" disabled":"")+">Comprobar</button>";
+    if(D.world==="dos"&&D.activeBox==="scratch")html+='<p class="dim" style="margin-top:.5rem">Estás escribiendo en tu prueba. Cuando lo tengas claro, toca «Mi respuesta».</p>';
+    html+="</div></div>";
+  }
+  if(D.stage==="asking"&&D.phase==="bajo"&&iter.nextDigit!==null){
+    html+='<div class="action-zone"><div class="options">';
+    D.bajoOptions.forEach(function(digit){
+      var tried=D.triedOptions.indexOf(digit)>=0;
+      html+='<button type="button" class="option option-bajo'+(tried?" tried":"")+'" data-action="bajo" data-digit="'+digit+'" aria-label="Bajar el '+digit+'"'+(tried?" disabled":"")+">"+digit+(tried?"<small>prueba otro</small>":"")+"</button>";
+    });
+    html+="</div></div>";
+  }
+  if(D.stage==="asking"&&D.phase==="bajo"&&iter.nextDigit===null){
+    html+='<div class="action-zone"><button type="button" class="btn btn-primary" data-action="finish-division">Terminar la división 🏁</button></div>';
+  }
+  if(D.stage==="correct"){
+    html+='<div class="action-zone"><button type="button" class="btn btn-primary" data-action="next-step">Siguiente paso ➡️</button></div>';
+  }
+  if(D.stage==="done"){
+    html+='<div class="action-zone"><button type="button" class="btn btn-primary" data-action="next-problem">'
+      +(isLast?"Terminar la ronda 🏁":"Siguiente división ➡️")+"</button></div>";
+  }
+  html+="</section><div>"
+    +multiplicationTable(divisor,(D.phase!=="reparto"||D.stage!=="asking")?iter.q:null)
+    +'<section class="card remember" style="margin-top:1rem"><h3>Recuerda la rutina</h3><ol>';
+  STEPS.forEach(function(step,i){
+    html+='<li style="color:var(--step-'+step.key+')">'+(i+1)+". "+step.label+(step.key==="bajo"?" la siguiente cifra":"")+"</li>";
+  });
+  html+='</ol><p>Sin prisa y sin reloj. Si algo no sale, prueba otra vez.</p></section></div></div></main>';
+  return html;
+}
+function dIter(){
+  var problem=D.problems[D.problemIndex];
+  return {problem:problem,iter:computeIterations(problem)[D.iterIndex]};
+}
+function dWrong(step,message){
+  D.wrongThisProblem+=1; D.retries[step]+=1; D.feedback=message;
+}
+function dCorrect(message){
+  D.feedback=message; D.hint=""; D.stage="correct";
+  if(store.settings.sound)beep();
+}
+function dTryReparto(digit){
+  var ctx=dIter(),iter=ctx.iter,divisor=ctx.problem.divisor;
+  if(D.stage!=="asking")return;
+  if(digit===iter.q){
+    dCorrect("🎉 ¡Muy bien! El "+divisor+" cabe "+iter.q+" veces en el "+iter.partial+". Escribo el "+iter.q+" arriba.");
+  }else{
+    if(D.triedDigits.indexOf(digit)<0)D.triedDigits.push(digit);
+    var product=divisor*digit;
+    dWrong("reparto",digit>iter.q
+      ? "Casi. "+divisor+" × "+digit+" = "+product+", y se pasa del "+iter.partial+". Prueba con una cifra más pequeña. 💪"
+      : "Casi. "+divisor+" × "+digit+" = "+product+", y todavía cabe una vez más en el "+iter.partial+". Prueba con una cifra más grande. 💪");
+  }
+}
+function dCheckEntry(){
+  var ctx=dIter(),iter=ctx.iter,divisor=ctx.problem.divisor;
+  if(D.stage!=="asking"||D.entry==="")return;
+  var value=Number(D.entry);
+  if(D.phase==="multiplico"){
+    if(value===iter.product)dCorrect("🎉 ¡Muy bien! "+divisor+" × "+iter.q+" = "+iter.product+". Lo escribo debajo.");
+    else{D.entry="";dWrong("multiplico","Casi. Mira la tabla del "+divisor+" y busca "+divisor+" × "+iter.q+". Pruébalo otra vez, sin prisa. 💪");}
+  }else if(D.phase==="resto"){
+    if(value===iter.remainder)dCorrect("🎉 ¡Muy bien! "+iter.partial+" − "+iter.product+" = "+iter.remainder+".");
+    else{D.entry="";dWrong("resto","Casi. Cuenta desde el "+iter.product+" hasta el "+iter.partial+" despacio y prueba otra vez. 💪");}
+  }
+}
+function dTryBajo(digit){
+  var iter=dIter().iter;
+  if(D.stage!=="asking")return;
+  if(digit===iter.nextDigit){
+    dCorrect("🎉 ¡Muy bien! Bajo el "+digit+". Ahora tengo el "+(iter.remainder*10+digit)+" y repito la rutina.");
+  }else{
+    if(D.triedOptions.indexOf(digit)<0)D.triedOptions.push(digit);
+    dWrong("bajo","Casi. Mira la cifra marcada con el cuadro azul: esa es la que baja. Prueba otra vez. 💪");
+  }
+}
+function dHintText(){
+  var ctx=dIter(),iter=ctx.iter,divisor=ctx.problem.divisor;
+  if(D.phase==="reparto")return "Mira la tabla del "+divisor+" y busca un resultado que se acerque al "+iter.partial+" sin pasarse.";
+  if(D.phase==="multiplico")return D.world==="dos"
+    ? "Busca en la tabla: "+divisor+" × "+iter.q+". Puedes probarlo primero en el hueco de prueba."
+    : "Busca en la tabla del "+divisor+": "+divisor+" × "+iter.q+".";
+  if(D.phase==="resto")return "Cuenta desde el "+iter.product+" hasta el "+iter.partial+": ¿cuántos números faltan?";
+  return "La cifra que baja es la que está marcada con un cuadro azul en la división.";
+}
+function dNextStep(){
+  var iter=dIter().iter;
+  D.feedback="";D.hint="";D.entry="";D.scratch="";
+  D.triedDigits=[];D.triedOptions=[];D.stage="asking";
+  if(D.phase==="reparto"){D.phase="multiplico";D.activeBox=D.world==="dos"?"scratch":"entry";}
+  else if(D.phase==="multiplico"){D.phase="resto";D.activeBox="entry";}
+  else if(D.phase==="resto"){
+    D.phase="bajo";
+    if(iter.nextDigit!==null){
+      var others=shuffle([0,1,2,3,4,5,6,7,8,9].filter(function(d){return d!==iter.nextDigit;})).slice(0,2);
+      D.bajoOptions=shuffle([iter.nextDigit].concat(others));
+    }else D.bajoOptions=[];
+  }
+  else if(iter.nextDigit!==null){D.iterIndex+=1;D.phase="reparto";}
+}
+
+/* ---------- Jugar: repartir con dibujos ---------- */
+function shareHtml(){
+  var s=H.scenarios[H.index];
+  var inPlates=H.plates.reduce(function(a,b){return a+b;},0),pool=s.total-inPlates;
+  var isLast=H.index===H.scenarios.length-1;
+  var prompt=H.stage==="sharing"
+    ? "Reparte "+s.total+" "+s.itemName+" entre "+s.groups+" "+s.containerPlural+". Toca un "+s.container+" para poner 1."
+    : H.stage==="asking"
+      ? "¡Repartido! ¿Cuántas "+s.itemName+" hay en cada "+s.container+"?"
+      : s.total+" ÷ "+s.groups+" = "+s.per+". En cada "+s.container+" hay "+s.per+".";
+  var html='<main class="wrap">'
+    +'<div class="play-head"><button type="button" class="back" data-action="world" data-world="repartir">⬅️ Volver</button>'
+    +'<p class="play-count">Reparto '+(H.index+1)+" de "+H.scenarios.length+"</p>"
+    +'<p class="stars-pill" aria-label="'+H.stars+' estrellas en esta ronda">⭐ '+H.stars+"</p></div>"
+    +progressSegments(H.scenarios.length,H.index+(H.stage==="done"?1:0))
+    +'<section class="card" style="margin-top:1rem">'
+    +'<p class="prompt" style="margin-top:0" aria-live="polite">'+esc(prompt)+"</p>"
+    +'<div class="pool" aria-label="Quedan '+pool+" "+s.itemName+' por repartir">'
+    +'<div class="items" aria-hidden="true">'+(pool>0?repeat(s.item,pool):"✅")+"</div>"
+    +'<div class="pool-label">'+(pool>0?"Quedan "+pool+" por repartir":"Ya no quedan por repartir")+"</div></div>"
+    +'<div class="plates">';
+  H.plates.forEach(function(count,i){
+    html+='<button type="button" class="plate" data-action="plate" data-index="'+i+'" aria-label="'+esc(s.container)+" "+(i+1)+", tiene "+count+". Tocar para "+(pool>0?"poner 1":"devolver 1")+'">'
+      +'<span class="items" aria-hidden="true">'+(count>0?repeat(s.item,count):"·")+"</span>"
+      +'<span class="plate-label">'+esc(s.container)+" "+(i+1)+": "+count+"</span></button>";
+  });
+  html+="</div>";
+  if(H.feedback)html+='<p class="feedback pop '+(H.stage==="done"?"ok":"try")+'" aria-live="polite">'+esc(H.feedback)+"</p>";
+  if(H.hint)html+='<p class="hint">💡 '+esc(H.hint)+"</p>";
+  html+='<div class="row tools">'+listenBtn(prompt+" "+H.feedback,"Escuchar la pregunta");
+  if(H.stage!=="done")html+='<button type="button" class="btn btn-ghost btn-small" data-action="share-hint">💡 Pista</button>';
+  html+="</div>";
+  if(H.stage==="sharing"){
+    html+='<div class="row" style="margin-top:1rem">'
+      +'<button type="button" class="btn btn-ghost" data-action="give-each"'+(pool<s.groups?" disabled":"")+">Dar 1 a cada "+esc(s.container)+"</button>"
+      +'<button type="button" class="btn btn-primary" data-action="check-shared">Ya está repartido</button></div>';
+  }
+  if(H.stage==="asking"){
+    html+='<div class="action-zone"><div class="options">';
+    H.options.forEach(function(value){
+      var tried=H.tried.indexOf(value)>=0;
+      html+='<button type="button" class="option option-plain'+(tried?" tried":"")+'" data-action="share-answer" data-value="'+value+'" aria-label="'+value+" en cada "+esc(s.container)+'"'+(tried?" disabled":"")+">"+value+(tried?"<small>prueba otro</small>":"")+"</button>";
+    });
+    html+="</div></div>";
+  }
+  if(H.stage==="done"){
+    html+='<div class="action-zone"><button type="button" class="btn btn-primary" data-action="share-next">'
+      +(isLast?"Terminar la ronda 🏁":"Siguiente reparto ➡️")+"</button></div>";
+  }
+  return html+"</section></main>";
+}
+
+/* ---------- Resumen y ajustes ---------- */
+function summaryHtml(){
+  var world=summaryData.world,stars=summaryData.stars,retries=summaryData.retries;
+  var message=stars===8?"¡Perfecto! Todas a la primera. 🎉"
+    :stars>=5?"¡Muy buen trabajo! 🎉"
+    :"Buen esfuerzo. Cada ronda aprendes un poco más. 💪";
+  var hardest=null;
+  STEPS.forEach(function(step){
+    if(retries[step.key]===0)return;
+    if(hardest===null||retries[step.key]>retries[hardest])hardest=step.key;
+  });
+  var hardestLabel=world==="repartir"
+    ?(retries.reparto>0?"igualar los platos al repartir":null)
+    :(hardest?"el paso "+STEPS.filter(function(s){return s.key===hardest;})[0].label:null);
+  return '<main class="wrap narrow"><section class="card summary">'
+    +'<div class="trophy" aria-hidden="true">🏆</div><h2>¡Ronda terminada!</h2>'
+    +'<p class="stars-line" aria-label="'+stars+' de 8 estrellas">'+repeat("⭐",stars)+repeat("☆",8-stars)+"</p>"
+    +'<p class="stars-count">'+stars+" de 8 estrellas</p>"
+    +'<p class="message">'+message+"</p>"
+    +'<p class="hardest">'+(hardestLabel
+      ?"Lo que más has practicado hoy: "+hardestLabel+". La próxima ronda saldrá aún mejor."
+      :"Has hecho todos los pasos a la primera. ¡Qué bien!")+"</p>"
+    +'<div class="row" style="margin-top:1rem">'+listenBtn("Ronda terminada. "+stars+" de 8 estrellas. "+message,"Escuchar el resumen")+"</div>"
+    +'<div class="stack">'
+    +'<button type="button" class="btn btn-primary" data-action="play" data-world="'+world+'">🎲 Jugar otra ronda</button>'
+    +'<button type="button" class="btn btn-ghost" data-action="world" data-world="'+world+'">Volver a '+WORLDS[world].name+"</button>"
+    +'<button type="button" class="btn btn-ghost" data-action="home">🏠 Elegir otro mundo</button>'
+    +"</div></section></main>";
+}
+function settingsHtml(){
+  var defs=[
+    ["sound","🔔 Sonido al acertar","Un sonido suave cuando aciertas un paso."],
+    ["motion","🎈 Movimiento","Pequeñas animaciones al acertar."],
+    ["bigText","🔠 Letra más grande","Texto un poco más grande en toda la pantalla."]
+  ];
+  var html='<main class="wrap narrow">'
+    +'<button type="button" class="back" data-action="home">⬅️ Volver</button>'
+    +'<h2 class="settings-title">⚙️ Ajustes</h2><section class="card" style="margin-top:1rem">';
+  defs.forEach(function(def){
+    var on=store.settings[def[0]];
+    html+='<div class="setting"><div><p class="s-label">'+def[1]+'</p><p class="s-help">'+def[2]+"</p></div>"
+      +'<button type="button" role="switch" aria-checked="'+on+'" aria-label="'+esc(def[1])+'" class="switch'+(on?" on":"")+'" data-action="toggle" data-key="'+def[0]+'">'+(on?"Sí":"No")+"</button></div>";
+  });
+  html+='<p class="dim" style="margin-top:.75rem;line-height:1.5">El botón «🔊 Escuchar» lee las preguntas y los pasos en voz alta. Puedes usarlo siempre que quieras.</p></section>'
+    +'<section class="card family"><h3>Para la familia</h3>';
+  if(confirmReset){
+    html+='<p style="margin-top:.75rem">¿Seguro? Se borrarán las estrellas y rondas guardadas.</p>'
+      +'<div class="row" style="justify-content:flex-start;margin-top:.75rem">'
+      +'<button type="button" class="btn" style="background:var(--step-resto);color:var(--on-accent)" data-action="reset-yes">Sí, borrar</button>'
+      +'<button type="button" class="btn btn-ghost" data-action="reset-no">No, dejarlo</button></div>';
+  }else{
+    html+='<button type="button" class="btn btn-ghost" style="margin-top:.75rem" data-action="reset-ask">Borrar las estrellas guardadas</button>';
+  }
+  return html+"</section></main>";
+}
+
+/* ---------- Render y eventos ---------- */
+function render(){
+  document.documentElement.classList.toggle("big-text",store.settings.bigText);
+  document.body.classList.toggle("motion-on",store.settings.motion);
+  var body="";
+  if(screen.kind==="home")body=homeHtml();
+  else if(screen.kind==="world")body=worldHtml(screen.world);
+  else if(screen.kind==="learn")body=learnHtml(screen.world);
+  else if(screen.kind==="play")body=screen.world==="repartir"?shareHtml():divisionHtml();
+  else if(screen.kind==="summary")body=summaryHtml();
+  else if(screen.kind==="settings")body=settingsHtml();
+  document.getElementById("app").innerHTML=headerHtml()+body;
+}
+document.addEventListener("click",function(event){
+  var btn=event.target.closest("[data-action]");
+  if(!btn||btn.disabled)return;
+  var action=btn.getAttribute("data-action"),world=btn.getAttribute("data-world");
+  if(action==="listen"){speak(btn.getAttribute("data-text")||"");return;}
+  if(action==="home"){go({kind:"home"});return;}
+  if(action==="settings"){go({kind:"settings"});return;}
+  if(action==="world"){go({kind:"world",world:world});return;}
+  if(action==="learn"){learn={world:world,index:0,revealed:0};go({kind:"learn",world:world});return;}
+  if(action==="play"){startPlay(world,false);return;}
+  if(action==="learn-play"){startPlay(world,true);return;}
+  if(action==="learn-prev"){learn.index=Math.max(0,learn.index-1);learn.revealed=0;render();return;}
+  if(action==="learn-next"){learn.index=Math.min(LEARN_CARDS[screen.world].length-1,learn.index+1);learn.revealed=0;render();return;}
+  if(action==="learn-step-prev"){learn.revealed=Math.max(0,learn.revealed-1);render();return;}
+  if(action==="learn-step-next"){learn.revealed+=1;render();return;}
+  if(action==="toggle"){
+    var key=btn.getAttribute("data-key");
+    store.settings[key]=!store.settings[key];save();render();return;
+  }
+  if(action==="reset-ask"){confirmReset=true;render();return;}
+  if(action==="reset-no"){confirmReset=false;render();return;}
+  if(action==="reset-yes"){
+    store.progress=defaultState().progress;save();confirmReset=false;render();return;
+  }
+  /* División escrita */
+  if(D&&screen.kind==="play"&&screen.world!=="repartir"){
+    if(action==="hint"){D.hint=dHintText();render();return;}
+    if(action==="box"){D.activeBox=btn.getAttribute("data-box");render();return;}
+    if(action==="pad"){
+      var digit=Number(btn.getAttribute("data-digit"));
+      if(D.phase==="reparto")dTryReparto(digit);
+      else if(D.activeBox==="scratch"){if(D.scratch.length<4)D.scratch+=digit;}
+      else if(D.entry.length<4)D.entry+=digit;
+      render();return;
+    }
+    if(action==="pad-delete"){
+      if(D.activeBox==="scratch")D.scratch=D.scratch.slice(0,-1);
+      else D.entry=D.entry.slice(0,-1);
+      render();return;
+    }
+    if(action==="check"){dCheckEntry();render();return;}
+    if(action==="bajo"){dTryBajo(Number(btn.getAttribute("data-digit")));render();return;}
+    if(action==="finish-division"){
+      D.stage="done";
+      D.feedback=D.wrongThisProblem===0?"🎉 ¡Muy bien! Has ganado una estrella ⭐":"🎉 ¡Muy bien! Lo has conseguido.";
+      if(D.wrongThisProblem===0)D.stars+=1;
+      if(store.settings.sound)beep();
+      render();return;
+    }
+    if(action==="next-step"){dNextStep();render();return;}
+    if(action==="next-problem"){
+      if(D.problemIndex===D.problems.length-1){finishRound(D.world,D.stars,D.retries);return;}
+      D.problemIndex+=1;D.iterIndex=0;D.phase="reparto";D.stage="asking";
+      D.feedback="";D.hint="";D.entry="";D.scratch="";
+      D.triedDigits=[];D.triedOptions=[];D.wrongThisProblem=0;
+      window.scrollTo(0,0);render();return;
+    }
+  }
+  /* Repartir con dibujos */
+  if(H&&screen.kind==="play"&&screen.world==="repartir"){
+    var s=H.scenarios[H.index];
+    var pool=s.total-H.plates.reduce(function(a,b){return a+b;},0);
+    if(action==="plate"){
+      if(H.stage!=="sharing")return;
+      var i=Number(btn.getAttribute("data-index"));
+      H.feedback="";
+      if(pool>0)H.plates[i]+=1;
+      else if(H.plates[i]>0)H.plates[i]-=1;
+      render();return;
+    }
+    if(action==="give-each"){
+      if(H.stage!=="sharing"||pool<s.groups)return;
+      H.feedback="";H.plates=H.plates.map(function(n){return n+1;});
+      render();return;
+    }
+    if(action==="check-shared"){
+      if(pool>0){
+        H.feedback="Todavía quedan "+pool+" "+s.itemName+" por repartir. Sigue dando 1 a cada "+s.container+". 💪";
+      }else if(!H.plates.every(function(n){return n===H.plates[0];})){
+        H.wrongThis+=1;H.retries+=1;
+        H.feedback="Mira los "+s.containerPlural+": no todos tienen lo mismo. Toca un "+s.container+" para devolver 1 y sigue repartiendo hasta igualarlos. 💪";
+      }else{
+        H.feedback="";H.hint="";H.stage="asking";
+        if(store.settings.sound)beep();
+      }
+      render();return;
+    }
+    if(action==="share-hint"){
+      H.hint=H.stage==="sharing"
+        ? "Da 1 a cada "+s.container+", y otra vez 1 a cada uno, hasta que no queden."
+        : "Cuenta solo las de un "+s.container+": todos tienen las mismas.";
+      render();return;
+    }
+    if(action==="share-answer"){
+      if(H.stage!=="asking")return;
+      var value=Number(btn.getAttribute("data-value"));
+      if(value===s.per){
+        H.stage="done";
+        H.feedback=H.wrongThis===0?"🎉 ¡Muy bien! Has ganado una estrella ⭐":"🎉 ¡Muy bien! Lo has conseguido.";
+        if(H.wrongThis===0)H.stars+=1;
+        if(store.settings.sound)beep();
+      }else{
+        if(H.tried.indexOf(value)<0)H.tried.push(value);
+        H.wrongThis+=1;H.retries+=1;
+        H.feedback="Casi. Cuenta las "+s.itemName+" de un "+s.container+" despacio y prueba otra vez. 💪";
+      }
+      render();return;
+    }
+    if(action==="share-next"){
+      if(H.index===H.scenarios.length-1){
+        finishRound("repartir",H.stars,{reparto:H.retries,multiplico:0,resto:0,bajo:0});
+        return;
+      }
+      H.index+=1;
+      var next=H.scenarios[H.index];
+      H.plates=repeatArr(next.groups);H.stage="sharing";
+      H.feedback="";H.hint="";H.tried=[];H.wrongThis=0;
+      H.options=shareOptions(next);
+      window.scrollTo(0,0);render();return;
+    }
+  }
+});
+render();
+</script>
+</body>
+</html>
